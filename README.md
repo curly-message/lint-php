@@ -20,7 +20,7 @@ program: the binary of the Rust crate
 built for each platform below, and a launcher in PHP, one file, that runs
 the one for the platform PHP runs on. It has no PHP API, requires no package
 and no extension, and loads nothing into a project's autoloader. This
-version carries the command of `curly-message-lint` 1.0.0, and the
+version carries the command of `curly-message-lint` 1.0.1, and the
 [changelog](https://github.com/curly-message/lint/blob/main/php/CHANGELOG.md)
 names the crate's version each release carries.
 
@@ -42,9 +42,7 @@ composer require --dev curly-message/lint
 vendor/bin/curly-lint "locales/{locale}/{namespace}.json"
 ```
 
-It takes PHP 8.2 or newer. While the package has no stable version, Composer
-installs a release candidate only where it is asked for one:
-`composer require --dev "curly-message/lint:^1.0@RC"`.
+It takes PHP 8.2 or newer.
 
 The package holds the command for each of:
 
@@ -66,8 +64,7 @@ as `linux32` runs it, where it reports `i686`. PHP has no build for Windows
 on ARM64, so the package holds no command for it.
 
 The archive Composer downloads holds all five commands, about 2.5 MB, and
-about 6 MB unpacked. The file names are those of this release candidate, and
-may change before 1.0.0.
+about 6 MB unpacked.
 
 ## How the command runs
 
@@ -150,8 +147,9 @@ Linux or macOS with PHP, Composer, git, Rust and Node, builds the command
 for that machine, packs the package with it as a release packs it with all
 five, has Composer install it into a project from that, and measures the
 size of the archive and of the launcher, the packages the project installed,
-and three times of the installed command. `node bench/harness.mjs --compare
-<dir>` sets it beside the package prepared the same way at `<dir>`.
+and three times of the installed command.
+`node bench/harness.mjs --compare <dir>` sets it beside the package prepared
+the same way at `<dir>`.
 
 ## License
 
